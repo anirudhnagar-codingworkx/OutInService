@@ -11,13 +11,13 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import MainNavigator from './src/navigation/MainNavigator';
+import AppNavigation from './src/navigation/appNavigation';
 
 function App() {
 
   return (
     <SafeAreaProvider>
-      <MainNavigator />
+      <AppNavigation />
     </SafeAreaProvider>
   );
 }

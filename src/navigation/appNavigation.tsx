@@ -2,15 +2,16 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import React from 'react';
-import Splash from "../modules/ois/screens/Splash";
+import Splash from "../modules/onBoarding/screens/Splash";
 import { screenNames } from "./screenNames";
-import Tutorial_01 from "../modules/ois/screens/Tutorial_01";
+import Tutorial from "../modules/onBoarding/screens/Tutorial";
+import Login from "../modules/onBoarding/screens/Login";
 
 const Stack = createNativeStackNavigator();
 
 
 
-const MainNavigator = () => {
+const AppNavigation = () => {
   return (
     <NavigationContainer>
         <Stack.Navigator
@@ -24,8 +25,15 @@ const MainNavigator = () => {
         }}
         />
         <Stack.Screen
-        name = {screenNames.Tutorial_01}
-        component = {Tutorial_01}
+        name = {screenNames.Tutorial}
+        component = {Tutorial}
+        options={{
+            headerShown: false
+        }}
+        />
+        <Stack.Screen
+        name = {screenNames.Login}
+        component = {Login}
         options={{
             headerShown: false
         }}
@@ -35,4 +43,4 @@ const MainNavigator = () => {
   )
 }
 
-export default MainNavigator
+export default AppNavigation

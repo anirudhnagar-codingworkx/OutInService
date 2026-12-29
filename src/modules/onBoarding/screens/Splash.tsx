@@ -9,7 +9,7 @@ const Splash = () => {
   const navigation = useNavigation();
   useEffect(()=>{
     const timerId = setTimeout(()=>{
-      navigation.navigate(screenNames.Tutorial_01)
+      navigation.navigate(screenNames.Tutorial)
     },2500)
 
     return ()=>clearTimeout(timerId);
