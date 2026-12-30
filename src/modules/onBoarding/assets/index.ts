@@ -7,4 +7,7 @@ export const figures = {
     loginIcon: require('./loginIcon.png'),
     eyeIcon: require('./eye.png'),
     checkIcon: require('./check.png'),
+    closedEyeIcon: require('./closedEye.png'),
+    backArrowIcon: require('./backArrow.png'),
+    dropArrowIcon: require('./dropArrow.png'),
 }

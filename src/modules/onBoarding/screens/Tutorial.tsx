@@ -242,7 +242,9 @@ const styles = StyleSheet.create({
       fontWeight: '400',
       fontSize: vw(16),
       textAlign: 'center',
-      marginBottom: vw(10)
+      marginBottom: vw(10),
+      lineHeight: vw(30),
+      paddingHorizontal: vw(10)
     },
     pressed:{
       opacity: 0.7
@@ -255,7 +257,8 @@ const styles = StyleSheet.create({
       backgroundColor: COLORS.activeDot,
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: vw(5)
+      marginBottom: vw(5),
+      marginTop: vw(15)
     },
     getStartedText:{
       color: COLORS.White,

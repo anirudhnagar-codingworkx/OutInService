@@ -4,8 +4,11 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import React from 'react';
 import Splash from "../modules/onBoarding/screens/Splash";
 import { screenNames } from "./screenNames";
-import Tutorial from "../modules/onBoarding/screens/Tutorial";
-import Login from "../modules/onBoarding/screens/Login";
+// import Tutorial from "../modules/onBoarding/screens/Tutorial";
+import Login from "../modules/onBoarding/view/login";
+import Tutorial from "../modules/onBoarding/view/tutorial";
+import singUp from "../modules/onBoarding/view/singUp";
+// import Login from "../modules/onBoarding/screens/Login";
 
 const Stack = createNativeStackNavigator();
 
@@ -34,6 +37,13 @@ const AppNavigation = () => {
         <Stack.Screen
         name = {screenNames.Login}
         component = {Login}
+        options={{
+            headerShown: false
+        }}
+        />
+        <Stack.Screen
+        name = {screenNames.SingUp}
+        component = {singUp}
         options={{
             headerShown: false
         }}

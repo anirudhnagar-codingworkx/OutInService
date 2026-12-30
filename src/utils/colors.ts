@@ -7,8 +7,15 @@ export const COLORS = {
     arrowRing3: 'rgb(74, 109, 167,0.05)',
     arrowRing2: 'rgb(74, 109, 167,0.08)',
     arrowRing1: '#FFFFFF',
-    textInputBg: '#E8ECF4',
+    textInputBg: '#F7F8F9',
     textInput: '#000000',
     placeHolder: '#8391A1',
     inactive: '#E9ECEE',
+    borderColor: '#E8ECF4',
+    grayText: '#7D7F88',
+    grayInput: '#8391A1',
+    bgModal: "rgba(15, 23, 42, 0.4)",
+    modalTitel: "#64748B",
+    selected: "#F1F5F9",
+    
 }
