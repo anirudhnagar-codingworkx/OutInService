@@ -10,4 +10,5 @@ export const figures = {
     closedEyeIcon: require('./closedEye.png'),
     backArrowIcon: require('./backArrow.png'),
     dropArrowIcon: require('./dropArrow.png'),
+    tickIcon: require('./tick.png'),
 }

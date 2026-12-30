@@ -48,10 +48,10 @@ export const Dropdown = ({placeholder,
                 </Text>
             </Pressable>
         )
-    },[])
+    },[value,onSelect])
 
     return(
-        <View style={styles.container}>
+        <View >
             <Pressable
             disabled={disabled}
             style={[styles.field, disabled && styles.disabledField]}
@@ -63,7 +63,7 @@ export const Dropdown = ({placeholder,
                 >
                     {selectedOption ? selectedOption.label : placeholder}
                 </Text>
-                <Text><Image source={figures.dropArrowIcon}/></Text>
+                <Text><Image source={figures.dropArrowIcon} style={styles.dropArrow}/></Text>
             </Pressable>
             <Modal
             visible={visible}
@@ -106,10 +106,18 @@ const styles = StyleSheet.create({
   },
   text: {
     flex: 1,
-    fontSize: vw(15),
+    fontWeight: '700',
+    fontSize: vw(16),
+    color: COLORS.textInput,
     marginRight: vw(8),
-  }, placeholder: {
+  },
+  placeholder: {
     color: COLORS.placeHolder,
+  },
+  dropArrow:{
+    width: vw(12),
+    height: vw(12),
+    resizeMode: 'contain',
   },
   backdrop: {
     flex: 1,
@@ -123,14 +131,15 @@ const styles = StyleSheet.create({
     borderTopRightRadius: vw(20),
     paddingTop: vw(10),
     paddingBottom: vw(24),
-  }, sheetTitle: {
+  }, 
+  sheetTitle: {
     fontSize: vw(15),
     fontWeight: "600",
     color: COLORS.modalTitel,
     paddingHorizontal: vw(20),
     paddingVertical: vw(12),
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: COLORS.sheetTitle,
   },
   optionRow: {
     paddingHorizontal: vw(20),
@@ -140,7 +149,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.selected,
   },
   optionText: {
-    fontSize: vw(15),
+    fontWeight: '700',
+    fontSize: vw(16),
+    color: COLORS.textInput,
   },
   selectedOptionText: {
     fontWeight: "600",

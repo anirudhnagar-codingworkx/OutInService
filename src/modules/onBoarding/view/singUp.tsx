@@ -1,4 +1,4 @@
-import { View, Text, Image, TextInput, StyleSheet, Modal } from 'react-native'
+import { View, Text, Image, TextInput, StyleSheet, Modal, Pressable } from 'react-native'
 import React from 'react'
 import { figures } from '../assets'
 import { AppStrings } from '../../../utils/strings'
@@ -7,14 +7,22 @@ import { Gender, useSingUpVM } from '../viewmodels/singUpVM'
 import { COLORS } from '../../../utils/colors'
 import { singUpStyles } from './singUpStyles'
 import { Dropdown } from '../../../components/commonDropdown'
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
+import { vw } from '../../../utils/dimensions'
 const singUp = () => {
     
-    const {gender,handleGender} = useSingUpVM();
+    const {gender,handleGender,termsChecked,handleTermsPress} = useSingUpVM();
 
   return (
-    <View style={singUpStyles.container}>
+    <KeyboardAwareScrollView 
+    style={singUpStyles.container}
+    enableOnAndroid = {true}
+    extraScrollHeight={vw(90)}
+    > 
     <View style={singUpStyles.arrowContainer}>
+        <Pressable style={singUpStyles.arrowIcon}>
         <Image source={figures.backArrowIcon} style={singUpStyles.arrowIcon}/>
+        </Pressable>
     </View>
     <View style={singUpStyles.header}>
         <Text style={singUpStyles.heading}>Let's Get You Started</Text>
@@ -42,14 +50,14 @@ const singUp = () => {
             placeholderTextColor={COLORS.placeHolder}
         />
         <View style={singUpStyles.address}>
-            <View style={{flex: 1}}>
+            <View style={singUpStyles.half}>
             <Dropdown
         placeholder={AppStrings.State}
         options={[]}
         value={[]}
         onSelect={handleGender}
         /></View>
-        <View style={{flex: 1}}>
+        <View style={singUpStyles.half}>
             <Dropdown
         placeholder={AppStrings.City}
         options={[]}
@@ -58,29 +66,63 @@ const singUp = () => {
         />
         </View>
         </View>
-        {/* <Dropdown
-        data={Gender}
-        placeholder= {AppStrings.selectGender}
-        placeholderStyle = {singUpStyles.genderPlaceholder}
-        labelField= "label"
-        valueField= "value"
-        value={gender}
-        onChange={handleGender}
-        style={singUpStyles.genderDropdown}
-        statusBarIsT
-        /> */}
-        {/* <View style = {{
-            width:'100%',
-            height:52,
-            backgroundColor:'red'
-        }}></View> */}
-        <TextInput />
+        <TextInput placeholder= {AppStrings.enterCongregation} 
+            style={singUpStyles.email}
+            placeholderTextColor={COLORS.placeHolder}
+        />
+        <TextInput placeholder= {AppStrings.enterPassword} 
+            style={singUpStyles.email}
+            placeholderTextColor={COLORS.placeHolder}
+            secureTextEntry
+        />
+        <TextInput placeholder= {AppStrings.Zip} 
+            style={singUpStyles.email}
+            placeholderTextColor={COLORS.placeHolder}
+        />
     </View>
-    <View></View>
-    <View></View>
-    <View></View>
+    <Pressable style={singUpStyles.noCongregation}
+    onPress={()=>{}}
+    >
+            <Text style={singUpStyles.noCongregationText}>I don’t see my Congregation</Text>
+    </Pressable>
+    <View style={singUpStyles.termsContainer}>
+        <Pressable style={[singUpStyles.checkBox,{backgroundColor: termsChecked ? COLORS.activeDot : COLORS.White}]} onPress={handleTermsPress}>
+            {termsChecked&&
+            <Image source={figures.tickIcon} style={singUpStyles.checkIcon} resizeMode='contain'/>
+            }
+            </Pressable>
+        <Text style={singUpStyles.terms}>
+        By creating an account, I agree to the{' '}
+        <Text style={singUpStyles.termsText}>
+          Terms of Use,
+        </Text>{' '}
+        and{' '}
+        <Text style={singUpStyles.termsText}>
+          Privacy Policy.
+        </Text>
+      </Text>
     </View>
-   
+        <Pressable
+                    style={({ pressed }) => [
+                      singUpStyles.registerBtn,
+                      pressed && singUpStyles.pressed,
+                      {
+                        backgroundColor: false
+                          ? COLORS.activeDot
+                          : COLORS.inactiveDot,
+                      },
+                    ]}
+                    onPress={()=>{}}
+                  >
+                    <Text style={singUpStyles.registerText}>Register</Text>
+                  </Pressable>
+    <View style={singUpStyles.footer}>
+                <Text style={singUpStyles.singInText}>Already have an account?</Text>
+                <Pressable>
+                    <Text style={singUpStyles.signInBtnText}> Sign In</Text>
+                </Pressable>
+            </View>
+   </KeyboardAwareScrollView>
   )
 }
 

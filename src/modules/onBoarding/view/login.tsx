@@ -27,7 +27,7 @@ const Login = () => {
         viewPassword,
         handleShowPassword,
         submitState,
-        handleRememberPress,handleSubmit} = useLoginVM()
+        handleRememberPress,handleSubmit,handleRegsiterPress} = useLoginVM()
 
   return (
     <KeyboardAwareScrollView
@@ -99,7 +99,7 @@ const Login = () => {
 
         <View style={loginStyles.footer}>
             <Text style={loginStyles.registerText}>Don't have an account?</Text>
-            <Pressable style={loginStyles.registerBtn}>
+            <Pressable onPress={handleRegsiterPress}>
                 <Text style={loginStyles.registerBtnText}>Register Now</Text>
             </Pressable>
         </View>

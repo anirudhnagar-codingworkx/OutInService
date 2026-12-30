@@ -8,11 +8,19 @@ export const Gender = [
 
 export const useSingUpVM = ()=>{
     const [gender,setGender] = useState('');
+    const [termsChecked,setTermsChecked] = useState(false);
+    
     const handleGender = useCallback((input: string)=>{
         setGender(input)
     },[])
+
+    const handleTermsPress = useCallback(()=>{
+        setTermsChecked(prev=>!prev)
+    },[])
     return{
         gender,
-        handleGender
+        handleGender,
+        termsChecked,
+        handleTermsPress,
     }
 }

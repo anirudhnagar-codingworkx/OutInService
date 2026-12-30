@@ -120,9 +120,6 @@ export const loginStyles = StyleSheet.create({
     fontSize: vw(15),
     letterSpacing: vw(15*0.01),
   },
-  registerBtn:{
-
-  },
   registerBtnText:{
     fontWeight: '700',
     fontSize: vw(15),

@@ -14,8 +14,9 @@ export const COLORS = {
     borderColor: '#E8ECF4',
     grayText: '#7D7F88',
     grayInput: '#8391A1',
-    bgModal: "rgba(15, 23, 42, 0.4)",
+    bgModal: "rgba(0, 0, 0, 0.5)",
     modalTitel: "#64748B",
     selected: "#F1F5F9",
-    
+    sheetTitle: "#E2E8F0",
+    //"rgba(15, 23, 42, 0.4)"
 }

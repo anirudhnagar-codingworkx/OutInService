@@ -26,6 +26,10 @@ export const useLoginVM = ()=>{
   }, []);
 
   const handleSubmit = useCallback(()=>{
+    
+  },[navigation])
+
+  const handleRegsiterPress = useCallback(()=>{
     navigation.navigate(screenNames.SingUp)
   },[navigation])
   return {
@@ -38,6 +42,7 @@ export const useLoginVM = ()=>{
         handleShowPassword,
         submitState,
         handleRememberPress,
-        handleSubmit
+        handleSubmit,
+        handleRegsiterPress
   }
 }

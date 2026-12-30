@@ -5,5 +5,8 @@ export const AppStrings = {
     selectGender: "Select Your Gender",
     State: "State",
     City: "City",
+    enterCongregation: "Enter Congregation Name",
+    enterPassword: "Enter a password",
+    Zip: "Zipcode",
 }
 //asyncstorage mmkv rn diff and better
