@@ -1,5 +1,7 @@
 //import createMMKV
 
+import { createMMKV } from "react-native-mmkv"
+
 const storage = createMMKV()
 const saveData = (key,value) => {
     storage.set(key,JSON.stringify(value))

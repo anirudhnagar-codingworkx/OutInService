@@ -29,6 +29,7 @@ const Login = () => {
         submitState,
         handleRememberPress,handleSubmit,handleRegsiterPress} = useLoginVM()
 
+  
   return (
     <KeyboardAwareScrollView
     style={loginStyles.container}
@@ -52,6 +53,9 @@ const Login = () => {
             onChangeText={handleEmailInput}
             style={loginStyles.inputTxt}
             placeholderTextColor={COLORS.placeHolder}
+            onBlur={()=>{
+              console.log('Fnc call')
+            }}
           />
           <View style={loginStyles.passwordContainer}>
             <TextInput
@@ -82,6 +86,7 @@ const Login = () => {
           </Pressable>
 
           <Pressable
+          disabled={!submitState}
             style={({ pressed }) => [
               loginStyles.submitBtn,
               pressed && loginStyles.pressed,

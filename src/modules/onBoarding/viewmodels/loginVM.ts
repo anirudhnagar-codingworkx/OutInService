@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { screenNames } from "../../../navigation/screenNames";
 
 export const useLoginVM = ()=>{
-    const [viewPassword, setViewPassword] = useState(true);
+  const [viewPassword, setViewPassword] = useState(true);
   const [remember, setRemember] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,7 +21,7 @@ export const useLoginVM = ()=>{
   const handleEmailInput = useCallback((input:string) => {
     setEmail(input);
   }, []);
-  const handlePasswordInput = useCallback(input => {
+  const handlePasswordInput = useCallback((input:string) => {
     setPassword(input);
   }, []);
 

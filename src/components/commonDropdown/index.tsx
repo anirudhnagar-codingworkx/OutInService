@@ -1,105 +1,115 @@
-import { useCallback, useState } from "react";
-import { FlatList, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { figures } from "../../modules/onBoarding/assets";
-import { COLORS } from "../../utils/colors";
-import { vw } from "../../utils/dimensions";
+import { useCallback, useState } from 'react';
+import {
+  FlatList,
+  Image,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { figures } from '../../modules/onBoarding/assets';
+import { COLORS } from '../../utils/colors';
+import { vw } from '../../utils/dimensions';
 
-export const Dropdown = ({placeholder,
-    options,
-    value,
-    onSelect,
-    disabled = false
-})=>{
-    const [visible, setVisible] = useState(false);
+export const Dropdown = ({
+  placeholder,
+  options,
+  value,
+  onSelect,
+  disabled = false,
+}) => {
+  const [visible, setVisible] = useState(false);
 
-    const selectedOption = options.find((item) => item.value === value)
+  const selectedOption = options.find(item => item.value === value);
 
-    const handleDropdownPress = useCallback(()=>{
-        setVisible(prev=>!prev);
-    },[])
+  const handleDropdownPress = useCallback(() => {
+    setVisible(prev => !prev);
+  }, []);
 
-    const handleVisible = useCallback(()=>{
-        setVisible(prev=>!prev)
-    },[])
+  const handleVisible = useCallback(() => {
+    setVisible(prev => !prev);
+  }, []);
 
-    const keyExtractor = useCallback((item)=>{
-        return(
-            item.value
-        )
-    },[])
+  const keyExtractor = useCallback(item => {
+    return item.value;
+  }, []);
 
-    const handleOptionPress = useCallback((item)=>{
-        onSelect(item)
+  const handleOptionPress = useCallback(item => {
+    onSelect(item);
+  }, []);
 
-    },[])
+  const renderOption = useCallback(
+    ({ item }) => {
+      const isSelected = item.value === value;
+      return (
+        <Pressable
+          style={[styles.optionRow, isSelected && styles.selectedOptionRow]}
+          onPress={() => {
+            onSelect(item.value);
+            setVisible(false);
+          }}
+        >
+          <Text
+            style={[styles.optionText, isSelected && styles.selectedOptionText]}
+          >
+            {item.label}
+          </Text>
+        </Pressable>
+      );
+    },
+    [value, onSelect],
+  );
 
-    const renderOption = useCallback(({item})=>{
-        const isSelected = item.value === value
-        return(
-            <Pressable
-            style={[styles.optionRow,isSelected && styles.selectedOptionRow,]}
-            onPress={()=>{
-                onSelect(item.value)
-                setVisible(false)
-            }}
-            >
-                <Text style={[styles.optionText,isSelected && styles.selectedOptionText,]}>
-                    {item.label}
-                </Text>
-            </Pressable>
-        )
-    },[value,onSelect])
-
-    return(
-        <View >
-            <Pressable
-            disabled={disabled}
-            style={[styles.field, disabled && styles.disabledField]}
-            onPress={handleDropdownPress}
-            >
-                <Text
-                numberOfLines={1}
-                style={[styles.text, !selectedOption && styles.placeholder]}
-                >
-                    {selectedOption ? selectedOption.label : placeholder}
-                </Text>
-                <Text><Image source={figures.dropArrowIcon} style={styles.dropArrow}/></Text>
-            </Pressable>
-            <Modal
-            visible={visible}
-            transparent
-            animationType="slide"
-            onRequestClose={handleVisible}
-            >
-                <Pressable
-                style={styles.backdrop}
-                onPress={handleVisible}
-                >
-                    <View style={styles.bottomSheet}>
-                        <Text style={styles.sheetTitle}>{placeholder}</Text>
-                        <FlatList
-                        data = {options}
-                        keyExtractor={keyExtractor}
-                        renderItem={renderOption}
-                        />
-                    </View>
-                </Pressable>
-            </Modal>
-        </View>
-    )
-}
+  return (
+    <View>
+      <Pressable
+        disabled={disabled}
+        style={[styles.field, disabled && styles.disabledField]}
+        onPress={handleDropdownPress}
+      >
+        <Text
+          numberOfLines={1}
+          style={[styles.text, !selectedOption && styles.placeholder]}
+        >
+          {selectedOption ? selectedOption.label : placeholder}
+        </Text>
+        <Text>
+          <Image source={figures.dropArrowIcon} style={styles.dropArrow} />
+        </Text>
+      </Pressable>
+      <Modal
+        visible={visible}
+        transparent
+        animationType="slide"
+        onRequestClose={handleVisible}
+      >
+        <Pressable style={styles.backdrop} onPress={handleVisible}>
+          <View style={styles.bottomSheet}>
+            <Text style={styles.sheetTitle}>{placeholder}</Text>
+            <FlatList
+              data={options}
+              keyExtractor={keyExtractor}
+              renderItem={renderOption}
+            />
+          </View>
+        </Pressable>
+      </Modal>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   field: {
     paddingHorizontal: vw(16),
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: COLORS.textInputBg,
     borderColor: COLORS.borderColor,
     borderWidth: vw(1),
     borderRadius: vw(10),
-    height: vw(56)
+    height: vw(56),
   },
   disabledField: {
     opacity: 0.55,
@@ -114,7 +124,7 @@ const styles = StyleSheet.create({
   placeholder: {
     color: COLORS.placeHolder,
   },
-  dropArrow:{
+  dropArrow: {
     width: vw(12),
     height: vw(12),
     resizeMode: 'contain',
@@ -122,19 +132,19 @@ const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
     backgroundColor: COLORS.bgModal,
-    justifyContent: "flex-end",
+    justifyContent: 'flex-end',
   },
   bottomSheet: {
-    maxHeight: "50%",
+    maxHeight: '50%',
     backgroundColor: COLORS.White,
     borderTopLeftRadius: vw(20),
     borderTopRightRadius: vw(20),
     paddingTop: vw(10),
     paddingBottom: vw(24),
-  }, 
+  },
   sheetTitle: {
     fontSize: vw(15),
-    fontWeight: "600",
+    fontWeight: '600',
     color: COLORS.modalTitel,
     paddingHorizontal: vw(20),
     paddingVertical: vw(12),
@@ -154,6 +164,6 @@ const styles = StyleSheet.create({
     color: COLORS.textInput,
   },
   selectedOptionText: {
-    fontWeight: "600",
+    fontWeight: '600',
   },
-})
+});

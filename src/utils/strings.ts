@@ -8,5 +8,15 @@ export const AppStrings = {
     enterCongregation: "Enter Congregation Name",
     enterPassword: "Enter a password",
     Zip: "Zipcode",
+    letsStarted: "Let's Get You Started",
+    createYourApplication: "Create your account to explore our application.",
+    iDontSeeCongregation: "I don’t see my Congregation",
+    byCreatingAccount: "By creating an account, I agree to the",
+    termsOfUse: "Terms of Use,",
+    privacyPolicy: "Privacy Policy.",
+    and: "and",
+    Register: "Register",
+    alreadyAccount: "Already have an account?",
+    singIn: " Sign In",
 }
 //asyncstorage mmkv rn diff and better
