@@ -12,11 +12,13 @@ import { AppStrings } from '../../../utils/strings';
 import { Gender, useSingUpVM } from '../viewmodels/singUpVM';
 import { COLORS } from '../../../utils/colors';
 import { singUpStyles } from './singUpStyles';
-import { Dropdown } from '../../../components/commonDropdown';
+// import { Dropdown } from '../../../components/commonDropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { vw } from '../../../utils/dimensions';
 import { hitSlop_10 } from '../../../utils/constants';
-const singUp = () => {
+import { CommonDropdown, CommonTextInput } from '../../../components';
+// import Dropdown from '../../../components/commonDropdown';
+const SingUp = () => {
   const {  
     termsChecked, handleTermsPress,
     viewPassword,handleShowPassword,
@@ -47,7 +49,17 @@ const singUp = () => {
       </View>
       <View style={singUpStyles.form}>
         <View style={singUpStyles.name}>
-          <TextInput
+          <CommonTextInput 
+          placeholder={AppStrings.firstName}
+          placeholderTextColor={COLORS.placeHolder}
+          value={form.firstName}
+          onChangeText={handlers.firstName}
+          onBlur={validaters.firstName}
+          containerStyle={singUpStyles.half}
+          error={errors.firstName}
+          />
+          
+          {/* <TextInput
             placeholder={AppStrings.firstName}
             value={form.firstName}
             style={singUpStyles.firstName}
@@ -56,31 +68,49 @@ const singUp = () => {
             onBlur={validaters.firstName}
           />{
             errors.firstName && <Text>{errors.firstName}</Text> 
-          }
-          <TextInput
+          } */}
+          <CommonTextInput 
+          placeholder={AppStrings.lastInitial}
+          placeholderTextColor={COLORS.placeHolder}
+          value={form.lastInitial}
+          onChangeText={handlers.lastInitial}
+          onBlur={validaters.lastInitial}
+          containerStyle={singUpStyles.half}
+          error={errors.lastInitial}
+          />
+          {/* <TextInput
             placeholder={AppStrings.lastInitial}
             value={form.lastInitial}
             placeholderTextColor={COLORS.placeHolder}
             style={singUpStyles.lastInitial}
             onChangeText={handlers.lastInitial}
-          />
+          /> */}
         </View>
-        <Dropdown
+        
+        <CommonDropdown
           placeholder={AppStrings.selectGender}
           options={Gender}
           value={form.gender}
           onSelect={handlers.gender}
         />
-        <TextInput
+        <CommonTextInput 
+        placeholder={AppStrings.enterYourEmail}
+        placeholderTextColor={COLORS.placeHolder}
+        value={form.email}
+        onChangeText={handlers.email}
+        onBlur={validaters.email}
+        error={errors.email}
+        />
+        {/* <TextInput
           placeholder={AppStrings.enterYourEmail}
           value={form.email}
           style={singUpStyles.email}
           placeholderTextColor={COLORS.placeHolder}
           onChangeText={handlers.email}
-        />
+        /> */}
         <View style={singUpStyles.address}>
           <View style={singUpStyles.half}>
-            <Dropdown
+            <CommonDropdown
               placeholder={AppStrings.State}
               options={[]}
               value={[]}
@@ -88,7 +118,7 @@ const singUp = () => {
             />
           </View>
           <View style={singUpStyles.half}>
-            <Dropdown
+            <CommonDropdown
               placeholder={AppStrings.City}
               options={[]}
               value={[]}
@@ -96,14 +126,37 @@ const singUp = () => {
             />
           </View>
         </View>
-        <TextInput
+        <CommonTextInput
+        placeholder={AppStrings.enterCongregation}
+        placeholderTextColor={COLORS.placeHolder}
+        value={form.congregation}
+        onChangeText={handlers.congregation}
+        onBlur={validaters.congregation}
+        error={errors.congregation}
+        />
+        {/* <TextInput
           placeholder={AppStrings.enterCongregation}
           value={form.congregation}
           style={singUpStyles.email}
           placeholderTextColor={COLORS.placeHolder}
           onChangeText={handlers.congregation}
+        /> */}
+        <CommonTextInput
+        placeholder={AppStrings.Password}
+        placeholderTextColor={COLORS.placeHolder}
+        value={form.password}
+        secureTextEntry={viewPassword}
+        onChangeText={handlers.password}
+        onBlur={validaters.password}
+        icon={<TouchableOpacity
+              style={singUpStyles.eyeIconContainer}
+              onPress={handleShowPassword}
+            >
+              <Image source={viewPassword ? figures.eyeIcon  : figures.closedEyeIcon} style={singUpStyles.eyeIcon} />
+            </TouchableOpacity>}
+        error={errors.password}
         />
-        <View style={singUpStyles.passwordContainer}>
+        {/* <View style={singUpStyles.passwordContainer}>
             <TextInput
               placeholder="Password"
               value={form.password}
@@ -118,14 +171,22 @@ const singUp = () => {
             >
               <Image source={viewPassword ? figures.eyeIcon  : figures.closedEyeIcon} style={singUpStyles.eyeIcon} />
             </TouchableOpacity>
-          </View>
-        <TextInput
+          </View> */}
+        <CommonTextInput
+        placeholder={AppStrings.Zip} 
+        value={form.zipcode}
+        placeholderTextColor={COLORS.placeHolder}
+        onChangeText={handlers.zipcode}
+        onBlur={validaters.zipcode}
+        error={errors.zipcode}
+        />
+        {/* <TextInput
           placeholder={AppStrings.Zip}
           value={form.zipcode}
           style={singUpStyles.email}
           placeholderTextColor={COLORS.placeHolder}
           onChangeText={handlers.zipcode}
-        />
+        /> */}
       </View>
       <Pressable style={singUpStyles.noCongregation} onPress={() => {}}>
         <Text style={singUpStyles.noCongregationText}>
@@ -170,7 +231,7 @@ const singUp = () => {
       </Pressable>
       <View style={singUpStyles.footer}>
         <Text style={singUpStyles.singInText}>{AppStrings.alreadyAccount}</Text>
-        <Pressable>
+        <Pressable onPress={handleBackArrowPress}>
           <Text style={singUpStyles.signInBtnText}>{AppStrings.singIn}</Text>
         </Pressable>
       </View>
@@ -178,4 +239,4 @@ const singUp = () => {
   );
 };
 
-export default singUp;
+export default SingUp;

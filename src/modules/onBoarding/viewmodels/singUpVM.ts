@@ -2,9 +2,9 @@ import { useNavigation } from "@react-navigation/native";
 import { useCallback, useMemo, useState } from "react"
 
 export const Gender = [
-    { label: 'Male' , value: 'male'},
-    { label: 'Female' , value: 'female'},
-    { label: 'Trans' , value: 'transgender'}
+    { id: 1, label: 'Male' , value: 'male'},
+    { id: 2, label: 'Female' , value: 'female'},
+    { id: 3, label: 'Trans' , value: 'transgender'}
 ]
 
 export const useSingUpVM = ()=>{
@@ -106,7 +106,7 @@ export const useSingUpVM = ()=>{
                 [key] : ''
             }))  
         }
-    },[])
+    },[form])
 
     // const validateField = useCallback((key,value)=>{
     //     if(key==='firstName'){
@@ -145,12 +145,12 @@ export const useSingUpVM = ()=>{
     }),[handleRegister])
 
     const validaters = useMemo(()=>({
-        firstName: handleBlur.bind(null,'firstName'),
-        lastInitial: handleBlur.bind(null,'lastInitial'),
-        email: handleBlur.bind(null,'email'),
-        password: handleBlur.bind(null,'password'),
-        congregation: handleBlur.bind(null,'congregation'),
-        zipcode: handleBlur.bind(null,'zipcode')
+        firstName: handleBlur.bind(null,'firstName',form.firstName),
+        lastInitial: handleBlur.bind(null,'lastInitial',form.lastInitial),
+        email: handleBlur.bind(null,'email',form.email),
+        password: handleBlur.bind(null,'password',form.password),
+        congregation: handleBlur.bind(null,'congregation',form.congregation),
+        zipcode: handleBlur.bind(null,'zipcode',form.zipcode)
     }),[handleBlur])
 
     return{

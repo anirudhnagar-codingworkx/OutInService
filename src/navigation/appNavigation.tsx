@@ -7,7 +7,7 @@ import { screenNames } from "./screenNames";
 // import Tutorial from "../modules/onBoarding/screens/Tutorial";
 import Login from "../modules/onBoarding/view/login";
 import Tutorial from "../modules/onBoarding/view/tutorial";
-import singUp from "../modules/onBoarding/view/singUp";
+import SingUp from "../modules/onBoarding/view/singUp";
 // import Login from "../modules/onBoarding/screens/Login";
 
 const Stack = createNativeStackNavigator();
@@ -43,7 +43,7 @@ const AppNavigation = () => {
         />
         <Stack.Screen
         name = {screenNames.SingUp}
-        component = {singUp}
+        component = {SingUp}
         options={{
             headerShown: false
         }}

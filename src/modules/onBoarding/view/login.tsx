@@ -17,6 +17,7 @@ import { AppStrings } from '../../../utils/strings';
 import { useLoginVM } from '../viewmodels/loginVM';
 import { loginStyles } from './loginStyles';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { CommonTextInput } from '../../../components';
 
 const Login = () => {
   
@@ -47,7 +48,15 @@ const Login = () => {
         </View>
 
         <View style={loginStyles.form}>
-          <TextInput
+          <CommonTextInput
+          placeholder={AppStrings.enterYourEmail}
+          placeholderTextColor={COLORS.placeHolder}
+          containerStyle={{marginBottom: vw(20)}}
+          inputStyle={{fontWeight: '600'}}
+          value={email}
+          onChangeText={handleEmailInput}
+          />
+          {/* <TextInput
             placeholder={AppStrings.enterYourEmail}
             value={email}
             onChangeText={handleEmailInput}
@@ -56,8 +65,23 @@ const Login = () => {
             onBlur={()=>{
               console.log('Fnc call')
             }}
+          /> */}
+          <CommonTextInput
+          placeholder= {AppStrings.Password}
+          placeholderTextColor={COLORS.placeHolder}
+          containerStyle={{marginBottom: vw(5)}}
+          inputStyle={{fontWeight: '600'}}
+          value= {password}
+          onChangeText={handlePasswordInput}
+          secureTextEntry={viewPassword}
+          icon={<TouchableOpacity
+              style={loginStyles.eyeIconContainer}
+              onPress={handleShowPassword}
+            >
+              <Image source={viewPassword ? figures.eyeIcon  : figures.closedEyeIcon} style={loginStyles.eyeIcon} />
+            </TouchableOpacity>}
           />
-          <View style={loginStyles.passwordContainer}>
+          {/* <View style={loginStyles.passwordContainer}>
             <TextInput
               placeholder="Password"
               value={password}
@@ -72,7 +96,7 @@ const Login = () => {
             >
               <Image source={viewPassword ? figures.eyeIcon  : figures.closedEyeIcon} style={loginStyles.eyeIcon} />
             </TouchableOpacity>
-          </View>
+          </View> */}
           <Pressable
             onPress={handleRememberPress}
             style={loginStyles.checkBoxContainer}

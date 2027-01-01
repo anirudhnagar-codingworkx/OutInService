@@ -12,7 +12,7 @@ import { figures } from '../../modules/onBoarding/assets';
 import { COLORS } from '../../utils/colors';
 import { vw } from '../../utils/dimensions';
 
-export const Dropdown = ({
+const CommonDropdown = ({
   placeholder,
   options,
   value,
@@ -39,16 +39,18 @@ export const Dropdown = ({
     onSelect(item);
   }, []);
 
+  const handleItemSelect = useCallback((item)=>{
+    onSelect(item.value)
+    setVisible(false)
+  },[])
+
   const renderOption = useCallback(
     ({ item }) => {
       const isSelected = item.value === value;
       return (
         <Pressable
           style={[styles.optionRow, isSelected && styles.selectedOptionRow]}
-          onPress={() => {
-            onSelect(item.value);
-            setVisible(false);
-          }}
+          onPress={handleItemSelect}
         >
           <Text
             style={[styles.optionText, isSelected && styles.selectedOptionText]}
@@ -99,6 +101,8 @@ export const Dropdown = ({
   );
 };
 
+export default CommonDropdown
+
 const styles = StyleSheet.create({
   field: {
     paddingHorizontal: vw(16),
@@ -140,7 +144,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: vw(20),
     borderTopRightRadius: vw(20),
     paddingTop: vw(10),
-    paddingBottom: vw(24),
+    paddingBottom: vw(44),
   },
   sheetTitle: {
     fontSize: vw(15),

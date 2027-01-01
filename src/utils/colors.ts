@@ -18,5 +18,6 @@ export const COLORS = {
     modalTitel: "#64748B",
     selected: "#F1F5F9",
     sheetTitle: "#E2E8F0",
+    error: "#D93025",
     //"rgba(15, 23, 42, 0.4)"
 }

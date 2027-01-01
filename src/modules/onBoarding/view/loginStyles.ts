@@ -33,6 +33,8 @@ export const loginStyles = StyleSheet.create({
   },
   form: {
     marginTop: vw(60),
+    paddingHorizontal: vw(25),
+    // gap: vw(20)
   },
   inputTxt: {
     backgroundColor: COLORS.textInputBg,
@@ -69,9 +71,9 @@ export const loginStyles = StyleSheet.create({
     height: vw(15),
   },
   checkBoxContainer: {
-    paddingLeft: vw(40),
+    paddingLeft: vw(20),
     alignItems: 'center',
-    marginTop: vw(10),
+    // marginTop: vw(10),
     flexDirection: 'row',
     gap: vw(4),
   },

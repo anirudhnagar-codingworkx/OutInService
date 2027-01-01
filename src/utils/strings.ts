@@ -18,5 +18,6 @@ export const AppStrings = {
     Register: "Register",
     alreadyAccount: "Already have an account?",
     singIn: " Sign In",
+    Password: "Password",
 }
 //asyncstorage mmkv rn diff and better
